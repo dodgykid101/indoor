@@ -1,0 +1,44 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const out=path.resolve('test-output');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CANOPY_BROWSER_PATH,headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1}),errors=[],failed=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.status()+' '+r.url());});
+  await page.goto((process.env.INDOOR_URL||'http://127.0.0.1:8837/'),{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.canopyIndoorDemo||document.querySelector('#viewer-error-message')?.textContent,{timeout:60000});
+  if(!await page.evaluate(()=>Boolean(window.canopyIndoorDemo)))throw Error(await page.locator('#viewer-error-message').textContent());
+  await page.selectOption('#id-mode','replay');
+  await page.screenshot({path:path.join(out,'desktop.png')});
+  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+  const initial=await page.evaluate(()=>({time:canopyIndoorDemo.time,position:canopyIndoorDemo.position,canvases:document.querySelectorAll('canvas#gl').length,children:viewer.scene.children.length}));
+  assert.equal(initial.canvases,1);
+  const initialGauge=await page.locator('#id-breath-gauge').getAttribute('style');
+  await page.click('#id-play');await page.waitForTimeout(700);await page.click('#id-play');
+  const paused=await page.evaluate(()=>canopyIndoorDemo.time);assert(paused>0);await page.waitForTimeout(250);assert.equal(await page.evaluate(()=>canopyIndoorDemo.time),paused);
+  await page.evaluate(()=>canopyIndoorDemo.seek(150));
+  assert.equal(await page.locator('#id-br').textContent(),await page.evaluate(()=>((canopyIndoorDemo.recording.predictions[0].breathing+canopyIndoorDemo.recording.predictions[1].breathing)/2).toFixed(2)));
+  assert.equal(await page.locator('#id-br-kind').textContent(),'interpolated');
+  assert.equal(await page.locator('#id-breath-chart [data-model-sample]').count(),14);
+  await page.screenshot({path:path.join(out,'interpolated.png')});
+  await page.evaluate(()=>canopyIndoorDemo.seek(299.99));assert.equal(await page.locator('#id-br-kind').textContent(),'interpolated');
+  await page.evaluate(()=>canopyIndoorDemo.seek(300));assert.equal(await page.locator('#id-br').textContent(),await page.evaluate(()=>canopyIndoorDemo.recording.predictions[1].breathing.toFixed(2)));
+  assert.equal(await page.locator('#id-br-kind').textContent(),'predicted');
+  assert.equal(await page.locator('#id-breath-gauge').getAttribute('aria-valuenow'),await page.locator('#id-br').textContent());
+  assert.notEqual(await page.locator('#id-breath-gauge').getAttribute('style'),initialGauge);
+  assert(await page.locator('#id-breath-gauge').isVisible());
+  await page.click('[data-indoor-field="pm25"]');assert.equal(await page.evaluate(()=>canopyIndoorDemo.field),'pm25');
+  await page.click('#id-follow');await page.evaluate(()=>canopyIndoorDemo.seek(650));await page.screenshot({path:path.join(out,'follow.png')});
+  await page.click('#id-room');await page.evaluate(()=>canopyIndoorDemo.seek(1800));await page.click('#id-play');await page.waitForTimeout(200);await page.click('#id-play');assert(await page.evaluate(()=>canopyIndoorDemo.time<1800));
+  await page.click('#id-restart');assert.equal(await page.evaluate(()=>canopyIndoorDemo.time),0);
+  await page.click('[data-indoor-field="humidity"]');await page.evaluate(()=>canopyIndoorDemo.seek(900));await page.screenshot({path:path.join(out,'humidity.png')});
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(200);
+  await page.screenshot({path:path.join(out,'mobile.png')});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.click('#id-play');await page.waitForTimeout(200);await page.click('#id-play');
+  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
+  fs.writeFileSync(path.join(out,'browser-validation.json'),JSON.stringify({passed:true,initial,errors,failed,checks:['one shared renderer','play pause','smooth midpoint and exact five-minute boundary','original sample markers','circular rate gauge and colour changes','field selection','follow camera','final restart','mobile playback']},null,2));
+  console.log('PASS indoor browser checks');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,373 @@
+{
+  "format": "indoor-package-v1",
+  "files": {
+    ".gitignore": {
+      "bytes": 55,
+      "sha256": "2c03ae532fcf3458665bf731045e0a6d53b01972ce16cf2c62e0c86ad3b3575c"
+    },
+    "data/geometry-manifest.json": {
+      "bytes": 331,
+      "sha256": "908752c96a5f5bafc497db5b6dea3ebb9e6e7b3d92165bb64b528e6419ba9931"
+    },
+    "data/indoor-demo/environment.json": {
+      "bytes": 1737320,
+      "sha256": "7b34882b5f4f65a95e1e309ea13475bbdd846a3138b02f040e334a8a308b8585"
+    },
+    "data/indoor-demo/navigation.json": {
+      "bytes": 141830,
+      "sha256": "ec52e667478302254d242c2ca3afbc2434a36db84f96dbe524912996791bcdd1"
+    },
+    "data/indoor-demo/recording.json": {
+      "bytes": 310870,
+      "sha256": "01f88594327bbf8ff52b27c055847f9f119da220c120f7ba50b932cdcdf2a710"
+    },
+    "data/indoor-demo/training-support.json": {
+      "bytes": 6203,
+      "sha256": "ca590089571e76696d56cb2fd3d59de604653cd1b6a8153ec082ce1c25d3f6b2"
+    },
+    "docs/DEMO.md": {
+      "bytes": 27984,
+      "sha256": "6331eddc7a1051ce347dc55ea58f381366918beb985cc84b5f26bd2c258d1ce2"
+    },
+    "examples/expected-prediction.json": {
+      "bytes": 551,
+      "sha256": "6b35b0a17485ef3ac5fcd6e1fae69047abe64f62608001e0310d2e3d3cce193c"
+    },
+    "examples/predict.py": {
+      "bytes": 833,
+      "sha256": "55b4966437fcda58f526dd9a402afbb49ca50703fa44007dc7bf37900070bdca"
+    },
+    "examples/prediction.json": {
+      "bytes": 449,
+      "sha256": "e15e1a56168eb509730178b56c561d3d96fcaaab64af695ef3bc82e1d92dbeec"
+    },
+    "examples/thermal.json": {
+      "bytes": 1931,
+      "sha256": "b87f7549cce69fa9d02cee8ffe31333e2297282cb6c19410919e9de06efbbb10"
+    },
+    "indoor_api.py": {
+      "bytes": 1463,
+      "sha256": "a585b548b092d7174ea0d34f4912e826815b2e16729b6104078c137dd94a93aa"
+    },
+    "INTEGRATION.md": {
+      "bytes": 9669,
+      "sha256": "6de1d1d2696f11f6c18c7cafc65eb4f9a72f1b077f38c0a9d72b609a877d6253"
+    },
+    "model/src/healthy_route/__init__.py": {
+      "bytes": 73,
+      "sha256": "5591ffdf386f344b19d33ae50a9e0d7482c6048f0b948b56dc9ff74013329985"
+    },
+    "model/src/healthy_route/assets/manifest.json": {
+      "bytes": 685,
+      "sha256": "18e93ebc15af7c0c323c775e3e0bafb9e76516a19deeeefe303af442b56be6a5"
+    },
+    "model/src/healthy_route/assets/scaler.json": {
+      "bytes": 633,
+      "sha256": "c109bb0cc70c9db1028f9bcf8c5097d14770fb11fb38cd65b00ee7a4281cb289"
+    },
+    "model/src/healthy_route/assets/state_cvae.pt": {
+      "bytes": 24501,
+      "sha256": "1cdbc16e611e2c5ff52d23b8b4615cb6b08547fd08faef2fba1ee0e2476793f6"
+    },
+    "model/src/healthy_route/inference.py": {
+      "bytes": 3025,
+      "sha256": "0cc4bb986e8cea7c6ce2b43329e2e1eb80b0a26be0851242359a122133af5579"
+    },
+    "model/src/healthy_route/state_cvae_model.py": {
+      "bytes": 2375,
+      "sha256": "e81ade169d5aaf56cfd8a4e54eee0e701835565b63d350d6e609b56c6617cd83"
+    },
+    "model/tests/test_indoor_analysis.py": {
+      "bytes": 3611,
+      "sha256": "b4e1441e1cda40c4b7aeb7d6e817d4fc6592ef11815a9b4bdca80bd2157a49e8"
+    },
+    "model/tests/test_indoor_extrema.py": {
+      "bytes": 2442,
+      "sha256": "eb3e36c30b2fea98d3fff8e96eb9ee8bdc3eb025f6fd44381f540faab1aaafcf"
+    },
+    "model/tests/test_indoor_people.py": {
+      "bytes": 3833,
+      "sha256": "f7d34bb22e4b7b59de31a26129f3820c4cfdeb99af14a79ec9d332d26f99d733"
+    },
+    "model/tests/test_indoor_predict_worker.py": {
+      "bytes": 1236,
+      "sha256": "388150eec07115ad22a6763329b3377d7488749e5e7424e980a5e8552cef6530"
+    },
+    "model/tests/test_indoor_suggestions.py": {
+      "bytes": 4724,
+      "sha256": "34f50b201d06538a350618a89df96d66fa8c103e507b980ff52f94242a214fc7"
+    },
+    "model/tests/test_indoor_thermal.py": {
+      "bytes": 4661,
+      "sha256": "c0afac77c99deddaacb1f5d83fc7cb90c2623350594db6500aabe3b7ac91d8fc"
+    },
+    "model/tools/indoor_analysis.py": {
+      "bytes": 4418,
+      "sha256": "ab6bc0aea5e5ce14bbcf5309bf92127656205b3a2e4f03abad447ce56bc4be89"
+    },
+    "model/tools/indoor_extrema.py": {
+      "bytes": 5294,
+      "sha256": "f07a5fc423e72f2c1dff26938ca403487ceed8ade713f36879d18b166f017482"
+    },
+    "model/tools/indoor_people.py": {
+      "bytes": 2933,
+      "sha256": "fe5d6e986f0b19f1578f7420bde2a7fe201de36ce719908ca8177a5033139053"
+    },
+    "model/tools/indoor_predict_worker.py": {
+      "bytes": 4082,
+      "sha256": "8c183bd533e010ca5e2af82d11f9eafbbadff2d5de07d25fd33b732538e13df8"
+    },
+    "model/tools/indoor_suggestions.py": {
+      "bytes": 10165,
+      "sha256": "b5bf951d98b15826b9681b7e55ddca533c014b8074efe08106c4780dd4887b5f"
+    },
+    "model/tools/indoor_thermal.py": {
+      "bytes": 5612,
+      "sha256": "a1b95f0a648a4b00deb8878a22ac5da441ce22056099f1ae82c64edc548b3506"
+    },
+    "NOTICES.md": {
+      "bytes": 1365,
+      "sha256": "73dfa31308fb869aa19597a703565dfbff095f22cdd80d70d0be679c63c704c0"
+    },
+    "PROVENANCE.json": {
+      "bytes": 22644,
+      "sha256": "a6c46dc50de7600979637317f92eb4c9436646f7b38535f2cf411ea7e3bb5bed"
+    },
+    "README.md": {
+      "bytes": 4850,
+      "sha256": "5ce6e2cdbe0663c85ff9a958b25e5c0e6de26675f880c96efa36723b12226c76"
+    },
+    "requirements.txt": {
+      "bytes": 101,
+      "sha256": "d0008a752353d1d9ae94d8c03bb6aed18d1213784211fcc394f386f358799f31"
+    },
+    "run.py": {
+      "bytes": 763,
+      "sha256": "4b9e281157771d371362b42556e096ff032efc98d1f560c1aea0f1c3cd6e8509"
+    },
+    "server.py": {
+      "bytes": 8425,
+      "sha256": "9717b8498ef785cb5cc6bae770cca17d77c22b5f5115d19a67f11e58be33ff4c"
+    },
+    "setup.py": {
+      "bytes": 862,
+      "sha256": "edace7a4ae78ea8e625017820ef4f2906249772dcb7027053a952fe1a795af5f"
+    },
+    "Start-Indoor.cmd": {
+      "bytes": 228,
+      "sha256": "8c23fee6db450f60972b28b35021fb42ece96b0a6ffa2d547ea6cb18d926dbc5"
+    },
+    "start-indoor.sh": {
+      "bytes": 195,
+      "sha256": "29967448ffe2b556eb12eecc897834cfd206d16d8e37ad6b9925f6e75867fecb"
+    },
+    "tests/browser_indoor_analysis.cjs": {
+      "bytes": 6247,
+      "sha256": "0daf24a19310f786b4fa354da1709c4c1702c3435179a625084db26bb8ae2efe"
+    },
+    "tests/browser_indoor_demo.cjs": {
+      "bytes": 4637,
+      "sha256": "3b3dd08f97ebb54b0ea0ff5785ba185900fa40100583d8d4c36df5a8b219f601"
+    },
+    "tests/browser_indoor_extrema.cjs": {
+      "bytes": 4925,
+      "sha256": "f7011536a27acaf2fbbc6a1d6fa32152cad8264f68d2865308e5c3d31aae7aa2"
+    },
+    "tests/browser_indoor_independent.cjs": {
+      "bytes": 7103,
+      "sha256": "ff44f691e1f8cafc5a9b65f1dd4acc0c51de2c65cf40a0e8ea21831e1a74143f"
+    },
+    "tests/browser_indoor_interactive.cjs": {
+      "bytes": 7387,
+      "sha256": "5a2af5676df8a7c33e5df7e97a4ecda86175406d171052b1ef5d7b0fe4930522"
+    },
+    "tests/browser_indoor_people.cjs": {
+      "bytes": 6158,
+      "sha256": "a4ca207ead8b4b58be52b8b2b323942750516f8861a74d0633b8a8372f6f4e40"
+    },
+    "tests/browser_indoor_preview.cjs": {
+      "bytes": 6193,
+      "sha256": "7e6aca76b8415d0be1d1f8a0e49879df40167ca8e5d91da888f184b16050c3e1"
+    },
+    "tests/browser_indoor_sliders.cjs": {
+      "bytes": 5007,
+      "sha256": "1eb7933c1b24fdff30d55e0a928defdd7716ada110bf5d4e77ef255d66dd82ab"
+    },
+    "tests/browser_indoor_suggestions.cjs": {
+      "bytes": 7455,
+      "sha256": "6483a68738d8657ab9d9908490ecbd4dda5426d6e67b5f91e1b63a2a4570bc57"
+    },
+    "tests/browser_indoor_thermal.cjs": {
+      "bytes": 5553,
+      "sha256": "3d8cd3cf080320c106a0a64380ca769cad6723219e829eec9d0b1314cb39bc80"
+    },
+    "tests/browser_package.cjs": {
+      "bytes": 2703,
+      "sha256": "59d738ddecd2c29c73cd2cb14f8158a50c378f189a15eecaec7b3dbbb879bb9f"
+    },
+    "tests/test_indoor_exposure.mjs": {
+      "bytes": 2185,
+      "sha256": "2e1b20f6cb2423fa14b2c2d1ed6142cfde816f39ac5bcc7285f527a4844f375f"
+    },
+    "tests/test_indoor_journey.mjs": {
+      "bytes": 5895,
+      "sha256": "eeab1b03a3ad07d9d532cb51a66538a4a7730bbd3e5a2a2fd28ae774eba81302"
+    },
+    "tests/test_indoor_people_journeys.mjs": {
+      "bytes": 2557,
+      "sha256": "2b7f90decac7dbc430ebf2620c71d5d8ad77a64798493b76883691c89e6413a0"
+    },
+    "tests/test_indoor_route_options.mjs": {
+      "bytes": 3879,
+      "sha256": "ec9d3f76a1a741782a9629bd1cc1eeb3b8bc11c40f5a80f5b6eae28180a85150"
+    },
+    "VALIDATION.md": {
+      "bytes": 3118,
+      "sha256": "90db352afa29fabc4d04dcc6ec1d37d6b1143b22b37e124ef8c790a6167ac881"
+    },
+    "verify_package.py": {
+      "bytes": 1366,
+      "sha256": "4a153778e245a0484afa944817be35a946329ab3856e6a258b7067b68ffc3f10"
+    },
+    "web/interior.json": {
+      "bytes": 3883,
+      "sha256": "ceddc4e4a57402dcf0b378a7898c047244b195a731cc3fcc5e458663c8a928b5"
+    },
+    "web/interiors/ihub-v10/building.glb.gz": {
+      "bytes": 684724,
+      "sha256": "37511b5bbee057da6651c5448a30ad8882b6403545a569c4c3054eef9fc1bf29"
+    },
+    "web/interiors/ihub-v10/office.glb.gz": {
+      "bytes": 2801428,
+      "sha256": "26ad1b7df71de7f101a8f49b6fea600398289f0f07e4b4606dddaab32ca25dd5"
+    },
+    "web/vendor/three/build/three.core.js": {
+      "bytes": 1443056,
+      "sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759"
+    },
+    "web/vendor/three/build/three.module.js": {
+      "bytes": 650153,
+      "sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7"
+    },
+    "web/vendor/three/examples/jsm/controls/OrbitControls.js": {
+      "bytes": 40504,
+      "sha256": "faabb4e8dfd9235ee4a9fd7c9a3d75f90f1689dbd4944bd6fd32117dacec5f93"
+    },
+    "web/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.js": {
+      "bytes": 512465,
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f"
+    },
+    "web/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm": {
+      "bytes": 192420,
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    "web/vendor/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js": {
+      "bytes": 58456,
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
+    },
+    "web/vendor/three/examples/jsm/libs/meshopt_decoder.module.js": {
+      "bytes": 29256,
+      "sha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19"
+    },
+    "web/vendor/three/examples/jsm/lines/LineMaterial.js": {
+      "bytes": 14020,
+      "sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23"
+    },
+    "web/vendor/three/examples/jsm/lines/LineSegments2.js": {
+      "bytes": 11477,
+      "sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0"
+    },
+    "web/vendor/three/examples/jsm/lines/LineSegmentsGeometry.js": {
+      "bytes": 6893,
+      "sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1"
+    },
+    "web/vendor/three/examples/jsm/loaders/DRACOLoader.js": {
+      "bytes": 19030,
+      "sha256": "fdafdf4aa11bbc65d89adb338efd844bedf94073702f9049240ff1f1ea48ad5f"
+    },
+    "web/vendor/three/examples/jsm/loaders/GLTFLoader.js": {
+      "bytes": 114959,
+      "sha256": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2"
+    },
+    "web/vendor/three/examples/jsm/utils/BufferGeometryUtils.js": {
+      "bytes": 37621,
+      "sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595"
+    },
+    "web/vendor/three/examples/jsm/utils/SkeletonUtils.js": {
+      "bytes": 11535,
+      "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+    },
+    "web/vendor/three/LICENSE": {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "web/vendor/three/package.json": {
+      "bytes": 3826,
+      "sha256": "1d5c438acdc1fe5a52fb8ede2e417afd91fec91d22275c40f7b739591b24e4df"
+    },
+    "web/viewer/3d/bootstrap.mjs": {
+      "bytes": 2027,
+      "sha256": "155b5c0583d0da42c42fb27c4111db1562e88b7e636fec52949efb0020e7c45d"
+    },
+    "web/viewer/3d/camera-journey.mjs": {
+      "bytes": 2035,
+      "sha256": "408e8b57b2b0fa8cae178453c51ef072b34dade9fb124c477afbff28bbceb274"
+    },
+    "web/viewer/3d/corridor-terrain.js": {
+      "bytes": 10779,
+      "sha256": "83be21c89c98a9fcf6c0e7ca6f4b3836312e246311be0600cc78dfd38381d614"
+    },
+    "web/viewer/3d/ground-materials.js": {
+      "bytes": 2359,
+      "sha256": "4aba3c1b2952f7a0e24a655ed4a3556439a72979a9bb4edf44a3e89938e723db"
+    },
+    "web/viewer/3d/index.html": {
+      "bytes": 735,
+      "sha256": "06e3ad379f786064c31e49358d076e4e0d2314d8b93ef4c769d852f4a8b175b1"
+    },
+    "web/viewer/3d/indoor-exposure-state.mjs": {
+      "bytes": 3199,
+      "sha256": "b14c285be5f093fef75ecdd1bedc3e2652c14e9d8821fdb950b9b566998448d2"
+    },
+    "web/viewer/3d/indoor-exposure.css": {
+      "bytes": 15935,
+      "sha256": "4e8245329c39947f855a3c7f9dbbe42deb9b042690dc5fa71c07cbc1c2374d7a"
+    },
+    "web/viewer/3d/indoor-exposure.mjs": {
+      "bytes": 64132,
+      "sha256": "7fbbf1ad9a0d28f18f9674e3054ca69319e33e1a6d352a8d3493fb786734a892"
+    },
+    "web/viewer/3d/indoor-journey.mjs": {
+      "bytes": 7981,
+      "sha256": "da6d014dd2d63448cda89b2c40a4b2a7ace01fc1ef055bbcbe270f793ecb6600"
+    },
+    "web/viewer/3d/indoor-location-suggestion.mjs": {
+      "bytes": 13221,
+      "sha256": "21e8356c6dcb57e565b928fb587c8f5bd06a975862af4538a17d2142a95630c1"
+    },
+    "web/viewer/3d/indoor-people-journeys.mjs": {
+      "bytes": 2322,
+      "sha256": "2d630ca742a48346c3aae7cdeb6816bb06a7c0adf36439dba7c1fac5428ba836"
+    },
+    "web/viewer/3d/indoor-personal-analysis.mjs": {
+      "bytes": 12215,
+      "sha256": "e5e44a1bb3597888b1859ee817d71c8258442ab9b5b55f2a8569cbefe83a0d24"
+    },
+    "web/viewer/3d/indoor-route-options.mjs": {
+      "bytes": 5325,
+      "sha256": "8c4cc57a2b10cb51f51c42c82b3122857929aa743c867e7b770fbb3245d26556"
+    },
+    "web/viewer/3d/indoor-thermal.mjs": {
+      "bytes": 7970,
+      "sha256": "a6564ce413a08ebc40c04fb3e877e04f9644cc5406740c4a7bff538adcc8b5c0"
+    },
+    "web/viewer/3d/interior.js": {
+      "bytes": 2696,
+      "sha256": "7ec0bd6a7baa8cfd967b45f7357f7905371ecde3e83abddc1291fe9152819afe"
+    },
+    "web/viewer/3d/road-contact.mjs": {
+      "bytes": 1632,
+      "sha256": "78fce531333c025c10dc4909674a44cd7980748286bc6332ad9ca1ae0435fa14"
+    }
+  }
+}

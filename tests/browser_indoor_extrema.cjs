@@ -1,0 +1,48 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const out=path.resolve('test-output');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CANOPY_BROWSER_PATH,headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));await page.goto((process.env.INDOOR_URL||'http://127.0.0.1:8837/'));await page.waitForFunction(()=>window.canopyIndoorDemo);
+  await page.selectOption('#id-mode','interactive');
+  const original=await page.evaluate(()=>JSON.stringify({features:canopyIndoorDemo.journey.features,predictions:canopyIndoorDemo.journey.predictions}));
+  const started=Date.now();await page.click('#id-find-extrema');await page.waitForFunction(()=>canopyIndoorDemo.extrema&&!canopyIndoorDemo.extremaBusy,{timeout:60000});
+  const elapsedMs=Date.now()-started,first=await page.evaluate(()=>canopyIndoorDemo.extrema);
+  assert.equal(first.evaluated,12396);assert(first.minimum.breathing<=first.maximum.breathing);
+  assert.equal(await page.evaluate(()=>canopyIndoorDemo.time),0);assert.equal(await page.evaluate(()=>canopyIndoorDemo.playing),false);
+  assert.equal(await page.evaluate(()=>canopyIndoorDemo.extremaGroup.visible),true);
+  assert.equal(await page.evaluate(()=>JSON.stringify({features:canopyIndoorDemo.journey.features,predictions:canopyIndoorDemo.journey.predictions})),original);
+  assert.equal(await page.locator('#id-min-br').textContent(),first.minimum.breathing.toFixed(3));
+  assert.equal(await page.locator('#id-max-br').textContent(),first.maximum.breathing.toFixed(3));
+  await page.screenshot({path:path.join(out,'extrema-desktop.png')});
+  await page.locator('#id-room-humidity').focus();await page.locator('#id-room-humidity').press('Home');
+  assert.equal(await page.evaluate(()=>canopyIndoorDemo.extremaGroup.visible),false);
+  await page.waitForFunction(value=>canopyIndoorDemo.extrema&&!canopyIndoorDemo.extremaBusy&&canopyIndoorDemo.extrema.maximum.breathing!==value,first.maximum.breathing,{timeout:60000});
+  const changed=await page.evaluate(()=>canopyIndoorDemo.extrema);
+  await page.click('#id-go-min');assert.equal(await page.evaluate(()=>canopyIndoorDemo.extrema),null);assert(await page.evaluate(()=>canopyIndoorDemo.playing));
+  await page.click('#id-play');const before=await page.evaluate(()=>canopyIndoorDemo.position);
+  await page.click('#id-find-extrema');await page.waitForFunction(()=>canopyIndoorDemo.extrema&&!canopyIndoorDemo.extremaBusy,{timeout:60000});
+  assert.deepEqual(await page.evaluate(()=>canopyIndoorDemo.position),before);
+  assert.equal(await page.evaluate(()=>canopyIndoorDemo.extrema.activity),'Walking');
+  await page.setViewportSize({width:390,height:844});await page.locator('#id-extrema-panel').scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.join(out,'extrema-mobile.png')});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  assert(await page.locator('#id-find-extrema').isVisible());
+  await page.click('#id-extrema-hide');assert.equal(await page.evaluate(()=>canopyIndoorDemo.extremaGroup.visible),false);
+  await page.selectOption('#id-mode','replay');assert(await page.locator('#id-find-extrema').isDisabled());
+  await page.selectOption('#id-mode','interactive');
+  let release;const delayed=new Promise(resolve=>release=resolve);
+  await page.route('**/api/indoor/extrema',async route=>{await delayed;await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(first)});});
+  await page.click('#id-find-extrema');await page.waitForTimeout(100);await page.click('#id-restart');release();await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(()=>canopyIndoorDemo.extrema),null);assert.equal(await page.evaluate(()=>canopyIndoorDemo.extremaGroup.visible),false);
+  await page.unroute('**/api/indoor/extrema');
+  await page.route('**/api/indoor/extrema',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"Test unavailable"}'}));
+  await page.click('#id-find-extrema');await page.waitForFunction(()=>document.querySelector('#id-extrema-status').textContent.includes('unavailable'));
+  assert.equal(await page.evaluate(()=>canopyIndoorDemo.extremaGroup.visible),false);assert(await page.locator('#id-find-extrema').isEnabled());
+  assert.deepEqual(errors,[]);
+  fs.writeFileSync(path.join(out,'extrema-validation.json'),JSON.stringify({passed:true,elapsedMs,first,changed,errors},null,2));
+  console.log('PASS extrema, slider refresh, navigation, history isolation, failure and mobile checks');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

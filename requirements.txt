@@ -1,0 +1,3 @@
+# Tested inference versions. setup.py selects CPU Torch on Windows/Linux.
+numpy==1.26.4
+torch==2.2.2

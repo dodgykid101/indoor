@@ -1,0 +1,496 @@
+{
+  "source": "Canopy local indoor demo, 2026-12-10",
+  "adaptations": "Standalone bootstrap; relative data paths; active Python interpreter; header omits unavailable city view; no prediction weights or equations changed.",
+  "files": [
+    {
+      "path": "model/src/healthy_route/__init__.py",
+      "source_name": "__init__.py",
+      "source_sha256": "5591ffdf386f344b19d33ae50a9e0d7482c6048f0b948b56dc9ff74013329985",
+      "packaged_sha256": "5591ffdf386f344b19d33ae50a9e0d7482c6048f0b948b56dc9ff74013329985",
+      "adapted": false
+    },
+    {
+      "path": "model/src/healthy_route/inference.py",
+      "source_name": "inference.py",
+      "source_sha256": "0cc4bb986e8cea7c6ce2b43329e2e1eb80b0a26be0851242359a122133af5579",
+      "packaged_sha256": "0cc4bb986e8cea7c6ce2b43329e2e1eb80b0a26be0851242359a122133af5579",
+      "adapted": false
+    },
+    {
+      "path": "model/src/healthy_route/state_cvae_model.py",
+      "source_name": "state_cvae_model.py",
+      "source_sha256": "e81ade169d5aaf56cfd8a4e54eee0e701835565b63d350d6e609b56c6617cd83",
+      "packaged_sha256": "e81ade169d5aaf56cfd8a4e54eee0e701835565b63d350d6e609b56c6617cd83",
+      "adapted": false
+    },
+    {
+      "path": "model/src/healthy_route/assets/manifest.json",
+      "source_name": "manifest.json",
+      "source_sha256": "18e93ebc15af7c0c323c775e3e0bafb9e76516a19deeeefe303af442b56be6a5",
+      "packaged_sha256": "18e93ebc15af7c0c323c775e3e0bafb9e76516a19deeeefe303af442b56be6a5",
+      "adapted": false
+    },
+    {
+      "path": "model/src/healthy_route/assets/scaler.json",
+      "source_name": "scaler.json",
+      "source_sha256": "c109bb0cc70c9db1028f9bcf8c5097d14770fb11fb38cd65b00ee7a4281cb289",
+      "packaged_sha256": "c109bb0cc70c9db1028f9bcf8c5097d14770fb11fb38cd65b00ee7a4281cb289",
+      "adapted": false
+    },
+    {
+      "path": "model/src/healthy_route/assets/state_cvae.pt",
+      "source_name": "state_cvae.pt",
+      "source_sha256": "1cdbc16e611e2c5ff52d23b8b4615cb6b08547fd08faef2fba1ee0e2476793f6",
+      "packaged_sha256": "1cdbc16e611e2c5ff52d23b8b4615cb6b08547fd08faef2fba1ee0e2476793f6",
+      "adapted": false
+    },
+    {
+      "path": "model/tools/indoor_analysis.py",
+      "source_name": "indoor_analysis.py",
+      "source_sha256": "ab6bc0aea5e5ce14bbcf5309bf92127656205b3a2e4f03abad447ce56bc4be89",
+      "packaged_sha256": "ab6bc0aea5e5ce14bbcf5309bf92127656205b3a2e4f03abad447ce56bc4be89",
+      "adapted": true
+    },
+    {
+      "path": "model/tools/indoor_extrema.py",
+      "source_name": "indoor_extrema.py",
+      "source_sha256": "e8596cdb0ef96ef7e8ed964fbb9ef9f4a256ebaf7d6574d742af0a53ff971707",
+      "packaged_sha256": "f07a5fc423e72f2c1dff26938ca403487ceed8ade713f36879d18b166f017482",
+      "adapted": true
+    },
+    {
+      "path": "model/tools/indoor_people.py",
+      "source_name": "indoor_people.py",
+      "source_sha256": "fe5d6e986f0b19f1578f7420bde2a7fe201de36ce719908ca8177a5033139053",
+      "packaged_sha256": "fe5d6e986f0b19f1578f7420bde2a7fe201de36ce719908ca8177a5033139053",
+      "adapted": true
+    },
+    {
+      "path": "model/tools/indoor_predict_worker.py",
+      "source_name": "indoor_predict_worker.py",
+      "source_sha256": "8c183bd533e010ca5e2af82d11f9eafbbadff2d5de07d25fd33b732538e13df8",
+      "packaged_sha256": "8c183bd533e010ca5e2af82d11f9eafbbadff2d5de07d25fd33b732538e13df8",
+      "adapted": true
+    },
+    {
+      "path": "model/tools/indoor_suggestions.py",
+      "source_name": "indoor_suggestions.py",
+      "source_sha256": "22e9b376fc6684e7b370b766f29595303c4c81d0fbd3c782dfef2a4af0084c91",
+      "packaged_sha256": "b5bf951d98b15826b9681b7e55ddca533c014b8074efe08106c4780dd4887b5f",
+      "adapted": true
+    },
+    {
+      "path": "model/tools/indoor_thermal.py",
+      "source_name": "indoor_thermal.py",
+      "source_sha256": "a1b95f0a648a4b00deb8878a22ac5da441ce22056099f1ae82c64edc548b3506",
+      "packaged_sha256": "a1b95f0a648a4b00deb8878a22ac5da441ce22056099f1ae82c64edc548b3506",
+      "adapted": true
+    },
+    {
+      "path": "data/indoor-demo/environment.json",
+      "source_name": "environment.json",
+      "source_sha256": "7b34882b5f4f65a95e1e309ea13475bbdd846a3138b02f040e334a8a308b8585",
+      "packaged_sha256": "7b34882b5f4f65a95e1e309ea13475bbdd846a3138b02f040e334a8a308b8585",
+      "adapted": false
+    },
+    {
+      "path": "data/indoor-demo/navigation.json",
+      "source_name": "navigation.json",
+      "source_sha256": "ec52e667478302254d242c2ca3afbc2434a36db84f96dbe524912996791bcdd1",
+      "packaged_sha256": "ec52e667478302254d242c2ca3afbc2434a36db84f96dbe524912996791bcdd1",
+      "adapted": false
+    },
+    {
+      "path": "data/indoor-demo/recording.json",
+      "source_name": "recording.json",
+      "source_sha256": "01f88594327bbf8ff52b27c055847f9f119da220c120f7ba50b932cdcdf2a710",
+      "packaged_sha256": "01f88594327bbf8ff52b27c055847f9f119da220c120f7ba50b932cdcdf2a710",
+      "adapted": false
+    },
+    {
+      "path": "data/indoor-demo/training-support.json",
+      "source_name": "training-support.json",
+      "source_sha256": "ca590089571e76696d56cb2fd3d59de604653cd1b6a8153ec082ce1c25d3f6b2",
+      "packaged_sha256": "ca590089571e76696d56cb2fd3d59de604653cd1b6a8153ec082ce1c25d3f6b2",
+      "adapted": false
+    },
+    {
+      "path": "web/viewer/3d/indoor-exposure-state.mjs",
+      "source_name": "indoor-exposure-state.mjs",
+      "source_sha256": "b14c285be5f093fef75ecdd1bedc3e2652c14e9d8821fdb950b9b566998448d2",
+      "packaged_sha256": "b14c285be5f093fef75ecdd1bedc3e2652c14e9d8821fdb950b9b566998448d2",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-exposure.css",
+      "source_name": "indoor-exposure.css",
+      "source_sha256": "4e8245329c39947f855a3c7f9dbbe42deb9b042690dc5fa71c07cbc1c2374d7a",
+      "packaged_sha256": "4e8245329c39947f855a3c7f9dbbe42deb9b042690dc5fa71c07cbc1c2374d7a",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-exposure.mjs",
+      "source_name": "indoor-exposure.mjs",
+      "source_sha256": "124e59f791e97242330501ca5b839e7f98a82b99ff355f309fd035f84b25a23c",
+      "packaged_sha256": "7fbbf1ad9a0d28f18f9674e3054ca69319e33e1a6d352a8d3493fb786734a892",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-journey.mjs",
+      "source_name": "indoor-journey.mjs",
+      "source_sha256": "da6d014dd2d63448cda89b2c40a4b2a7ace01fc1ef055bbcbe270f793ecb6600",
+      "packaged_sha256": "da6d014dd2d63448cda89b2c40a4b2a7ace01fc1ef055bbcbe270f793ecb6600",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-location-suggestion.mjs",
+      "source_name": "indoor-location-suggestion.mjs",
+      "source_sha256": "21e8356c6dcb57e565b928fb587c8f5bd06a975862af4538a17d2142a95630c1",
+      "packaged_sha256": "21e8356c6dcb57e565b928fb587c8f5bd06a975862af4538a17d2142a95630c1",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-people-journeys.mjs",
+      "source_name": "indoor-people-journeys.mjs",
+      "source_sha256": "2d630ca742a48346c3aae7cdeb6816bb06a7c0adf36439dba7c1fac5428ba836",
+      "packaged_sha256": "2d630ca742a48346c3aae7cdeb6816bb06a7c0adf36439dba7c1fac5428ba836",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-personal-analysis.mjs",
+      "source_name": "indoor-personal-analysis.mjs",
+      "source_sha256": "e5e44a1bb3597888b1859ee817d71c8258442ab9b5b55f2a8569cbefe83a0d24",
+      "packaged_sha256": "e5e44a1bb3597888b1859ee817d71c8258442ab9b5b55f2a8569cbefe83a0d24",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-route-options.mjs",
+      "source_name": "indoor-route-options.mjs",
+      "source_sha256": "8c4cc57a2b10cb51f51c42c82b3122857929aa743c867e7b770fbb3245d26556",
+      "packaged_sha256": "8c4cc57a2b10cb51f51c42c82b3122857929aa743c867e7b770fbb3245d26556",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/indoor-thermal.mjs",
+      "source_name": "indoor-thermal.mjs",
+      "source_sha256": "a6564ce413a08ebc40c04fb3e877e04f9644cc5406740c4a7bff538adcc8b5c0",
+      "packaged_sha256": "a6564ce413a08ebc40c04fb3e877e04f9644cc5406740c4a7bff538adcc8b5c0",
+      "adapted": true
+    },
+    {
+      "path": "web/viewer/3d/interior.js",
+      "source_name": "interior.js",
+      "source_sha256": "7ec0bd6a7baa8cfd967b45f7357f7905371ecde3e83abddc1291fe9152819afe",
+      "packaged_sha256": "7ec0bd6a7baa8cfd967b45f7357f7905371ecde3e83abddc1291fe9152819afe",
+      "adapted": false
+    },
+    {
+      "path": "web/viewer/3d/corridor-terrain.js",
+      "source_name": "corridor-terrain.js",
+      "source_sha256": "83be21c89c98a9fcf6c0e7ca6f4b3836312e246311be0600cc78dfd38381d614",
+      "packaged_sha256": "83be21c89c98a9fcf6c0e7ca6f4b3836312e246311be0600cc78dfd38381d614",
+      "adapted": false
+    },
+    {
+      "path": "web/viewer/3d/camera-journey.mjs",
+      "source_name": "camera-journey.mjs",
+      "source_sha256": "408e8b57b2b0fa8cae178453c51ef072b34dade9fb124c477afbff28bbceb274",
+      "packaged_sha256": "408e8b57b2b0fa8cae178453c51ef072b34dade9fb124c477afbff28bbceb274",
+      "adapted": false
+    },
+    {
+      "path": "web/viewer/3d/ground-materials.js",
+      "source_name": "ground-materials.js",
+      "source_sha256": "4aba3c1b2952f7a0e24a655ed4a3556439a72979a9bb4edf44a3e89938e723db",
+      "packaged_sha256": "4aba3c1b2952f7a0e24a655ed4a3556439a72979a9bb4edf44a3e89938e723db",
+      "adapted": false
+    },
+    {
+      "path": "web/viewer/3d/road-contact.mjs",
+      "source_name": "road-contact.mjs",
+      "source_sha256": "78fce531333c025c10dc4909674a44cd7980748286bc6332ad9ca1ae0435fa14",
+      "packaged_sha256": "78fce531333c025c10dc4909674a44cd7980748286bc6332ad9ca1ae0435fa14",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/build/three.core.js",
+      "source_name": "three.core.js",
+      "source_sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759",
+      "packaged_sha256": "3718df126d69c125362a03340913204470d8c50238605150e57f808840fb7759",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/build/three.module.js",
+      "source_name": "three.module.js",
+      "source_sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
+      "packaged_sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/controls/OrbitControls.js",
+      "source_name": "OrbitControls.js",
+      "source_sha256": "faabb4e8dfd9235ee4a9fd7c9a3d75f90f1689dbd4944bd6fd32117dacec5f93",
+      "packaged_sha256": "faabb4e8dfd9235ee4a9fd7c9a3d75f90f1689dbd4944bd6fd32117dacec5f93",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.js",
+      "source_name": "draco_decoder.js",
+      "source_sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f",
+      "packaged_sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm",
+      "source_name": "draco_decoder.wasm",
+      "source_sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+      "packaged_sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js",
+      "source_name": "draco_wasm_wrapper.js",
+      "source_sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
+      "packaged_sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/libs/meshopt_decoder.module.js",
+      "source_name": "meshopt_decoder.module.js",
+      "source_sha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19",
+      "packaged_sha256": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/lines/LineMaterial.js",
+      "source_name": "LineMaterial.js",
+      "source_sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23",
+      "packaged_sha256": "d4517001f9d7b3e885ea5baa930de0077351e885db52ef4565cde4c7dd17eb23",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/lines/LineSegments2.js",
+      "source_name": "LineSegments2.js",
+      "source_sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0",
+      "packaged_sha256": "fcbc20f576e88343cea12131f49b7003d7ab44ede422fcb694e567456022f7a0",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/lines/LineSegmentsGeometry.js",
+      "source_name": "LineSegmentsGeometry.js",
+      "source_sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1",
+      "packaged_sha256": "471f0a954a0c9c59d3d151392f424142a9164a722802f63b371971378a84a1b1",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/loaders/DRACOLoader.js",
+      "source_name": "DRACOLoader.js",
+      "source_sha256": "fdafdf4aa11bbc65d89adb338efd844bedf94073702f9049240ff1f1ea48ad5f",
+      "packaged_sha256": "fdafdf4aa11bbc65d89adb338efd844bedf94073702f9049240ff1f1ea48ad5f",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/loaders/GLTFLoader.js",
+      "source_name": "GLTFLoader.js",
+      "source_sha256": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2",
+      "packaged_sha256": "97642d720f16cc9a0c9844934198e4d0c023bea8e89576d0f7545d03b2d103d2",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "source_name": "BufferGeometryUtils.js",
+      "source_sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595",
+      "packaged_sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/examples/jsm/utils/SkeletonUtils.js",
+      "source_name": "SkeletonUtils.js",
+      "source_sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "packaged_sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/LICENSE",
+      "source_name": "LICENSE",
+      "source_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "packaged_sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "adapted": false
+    },
+    {
+      "path": "web/vendor/three/package.json",
+      "source_name": "package.json",
+      "source_sha256": "1d5c438acdc1fe5a52fb8ede2e417afd91fec91d22275c40f7b739591b24e4df",
+      "packaged_sha256": "1d5c438acdc1fe5a52fb8ede2e417afd91fec91d22275c40f7b739591b24e4df",
+      "adapted": false
+    },
+    {
+      "path": "web/interiors/ihub-v10/office.glb.gz",
+      "source_name": "office.glb.gz",
+      "source_sha256": "26ad1b7df71de7f101a8f49b6fea600398289f0f07e4b4606dddaab32ca25dd5",
+      "packaged_sha256": "26ad1b7df71de7f101a8f49b6fea600398289f0f07e4b4606dddaab32ca25dd5",
+      "adapted": false
+    },
+    {
+      "path": "web/interiors/ihub-v10/building.glb.gz",
+      "source_name": "building.glb.gz",
+      "source_sha256": "37511b5bbee057da6651c5448a30ad8882b6403545a569c4c3054eef9fc1bf29",
+      "packaged_sha256": "37511b5bbee057da6651c5448a30ad8882b6403545a569c4c3054eef9fc1bf29",
+      "adapted": false
+    },
+    {
+      "path": "server.py",
+      "source_name": "serve_indoor_demo.py",
+      "source_sha256": "cdb8bef228a649886601d051f5d90e868f65559dcb15bbc293be3b0aea724bbc",
+      "packaged_sha256": "9717b8498ef785cb5cc6bae770cca17d77c22b5f5115d19a67f11e58be33ff4c",
+      "adapted": true
+    },
+    {
+      "path": "docs/DEMO.md",
+      "source_name": "indoor-exposure-demo.md",
+      "source_sha256": "249c695a7b27b96d15dc496e3c36faeac3442a3de1cd72898077b7a82d90acb6",
+      "packaged_sha256": "6331eddc7a1051ce347dc55ea58f381366918beb985cc84b5f26bd2c258d1ce2",
+      "adapted": true
+    },
+    {
+      "path": "model/tests/test_indoor_analysis.py",
+      "source_name": "test_indoor_analysis.py",
+      "source_sha256": "b4e1441e1cda40c4b7aeb7d6e817d4fc6592ef11815a9b4bdca80bd2157a49e8",
+      "packaged_sha256": "b4e1441e1cda40c4b7aeb7d6e817d4fc6592ef11815a9b4bdca80bd2157a49e8",
+      "adapted": true
+    },
+    {
+      "path": "model/tests/test_indoor_extrema.py",
+      "source_name": "test_indoor_extrema.py",
+      "source_sha256": "75858af83c6001e5d258cfad17fae0193d322c2efbe062dbf9f6427c53a7a4bf",
+      "packaged_sha256": "eb3e36c30b2fea98d3fff8e96eb9ee8bdc3eb025f6fd44381f540faab1aaafcf",
+      "adapted": true
+    },
+    {
+      "path": "model/tests/test_indoor_people.py",
+      "source_name": "test_indoor_people.py",
+      "source_sha256": "f7d34bb22e4b7b59de31a26129f3820c4cfdeb99af14a79ec9d332d26f99d733",
+      "packaged_sha256": "f7d34bb22e4b7b59de31a26129f3820c4cfdeb99af14a79ec9d332d26f99d733",
+      "adapted": true
+    },
+    {
+      "path": "model/tests/test_indoor_predict_worker.py",
+      "source_name": "test_indoor_predict_worker.py",
+      "source_sha256": "388150eec07115ad22a6763329b3377d7488749e5e7424e980a5e8552cef6530",
+      "packaged_sha256": "388150eec07115ad22a6763329b3377d7488749e5e7424e980a5e8552cef6530",
+      "adapted": true
+    },
+    {
+      "path": "model/tests/test_indoor_suggestions.py",
+      "source_name": "test_indoor_suggestions.py",
+      "source_sha256": "a7b736a9597e77064183669a52ecc1a038eae21f1d41e2f296f51953f0a61543",
+      "packaged_sha256": "34f50b201d06538a350618a89df96d66fa8c103e507b980ff52f94242a214fc7",
+      "adapted": true
+    },
+    {
+      "path": "model/tests/test_indoor_thermal.py",
+      "source_name": "test_indoor_thermal.py",
+      "source_sha256": "c0afac77c99deddaacb1f5d83fc7cb90c2623350594db6500aabe3b7ac91d8fc",
+      "packaged_sha256": "c0afac77c99deddaacb1f5d83fc7cb90c2623350594db6500aabe3b7ac91d8fc",
+      "adapted": true
+    },
+    {
+      "path": "tests/test_indoor_exposure.mjs",
+      "source_name": "test_indoor_exposure.mjs",
+      "source_sha256": "d267486c5d52a3c17db242c4f5795059f98ed1bfbdbf244c29579a830f73a58d",
+      "packaged_sha256": "2e1b20f6cb2423fa14b2c2d1ed6142cfde816f39ac5bcc7285f527a4844f375f",
+      "adapted": true
+    },
+    {
+      "path": "tests/test_indoor_journey.mjs",
+      "source_name": "test_indoor_journey.mjs",
+      "source_sha256": "19e47db106c1e2635d1e006ce1c6cf7a8e9c02fdc981a1f13931d5d54d1e6210",
+      "packaged_sha256": "eeab1b03a3ad07d9d532cb51a66538a4a7730bbd3e5a2a2fd28ae774eba81302",
+      "adapted": true
+    },
+    {
+      "path": "tests/test_indoor_people_journeys.mjs",
+      "source_name": "test_indoor_people_journeys.mjs",
+      "source_sha256": "cdc048a5dd44b49c0ca9c3ebefbd537ef2ed2f763c6be5ab8c694d0eef0d0fc2",
+      "packaged_sha256": "2b7f90decac7dbc430ebf2620c71d5d8ad77a64798493b76883691c89e6413a0",
+      "adapted": true
+    },
+    {
+      "path": "tests/test_indoor_route_options.mjs",
+      "source_name": "test_indoor_route_options.mjs",
+      "source_sha256": "e815436b9fcd0f261b6218eaa700f1b3a6fed0698d794167311b3ae22114191e",
+      "packaged_sha256": "ec9d3f76a1a741782a9629bd1cc1eeb3b8bc11c40f5a80f5b6eae28180a85150",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_analysis.cjs",
+      "source_name": "browser_indoor_analysis.cjs",
+      "source_sha256": "570ff57b66dfc565e894b0c2ce5f1aea2652060cafb3f6b1c5159bd63cc6386a",
+      "packaged_sha256": "0daf24a19310f786b4fa354da1709c4c1702c3435179a625084db26bb8ae2efe",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_demo.cjs",
+      "source_name": "browser_indoor_demo.cjs",
+      "source_sha256": "8e9296d5a7980ca104930761eec02693ff51575520de568b2a69bf8ab038f65a",
+      "packaged_sha256": "3b3dd08f97ebb54b0ea0ff5785ba185900fa40100583d8d4c36df5a8b219f601",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_extrema.cjs",
+      "source_name": "browser_indoor_extrema.cjs",
+      "source_sha256": "621e5e594c119d24d6605ee8c23223729dcbcff75b1a42cbc97dece899060619",
+      "packaged_sha256": "f7011536a27acaf2fbbc6a1d6fa32152cad8264f68d2865308e5c3d31aae7aa2",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_independent.cjs",
+      "source_name": "browser_indoor_independent.cjs",
+      "source_sha256": "50ee2a542d6f365e3873e5c8d5cf02c30473e77a57988478eeea223d83048dc8",
+      "packaged_sha256": "ff44f691e1f8cafc5a9b65f1dd4acc0c51de2c65cf40a0e8ea21831e1a74143f",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_interactive.cjs",
+      "source_name": "browser_indoor_interactive.cjs",
+      "source_sha256": "6eb8155562ea6ff91d7a1894110a4523226625e2ea9019537569ffff83fd45b8",
+      "packaged_sha256": "5a2af5676df8a7c33e5df7e97a4ecda86175406d171052b1ef5d7b0fe4930522",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_people.cjs",
+      "source_name": "browser_indoor_people.cjs",
+      "source_sha256": "836107071f9793c7d876a6014ce3df9c2aaa9be7c1eb189c31e8caca396d610c",
+      "packaged_sha256": "a4ca207ead8b4b58be52b8b2b323942750516f8861a74d0633b8a8372f6f4e40",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_preview.cjs",
+      "source_name": "browser_indoor_preview.cjs",
+      "source_sha256": "aec9c2a04d87ea2372c5fbbae866f93b57a5372140dc6cdf383069e02dc27d5f",
+      "packaged_sha256": "7e6aca76b8415d0be1d1f8a0e49879df40167ca8e5d91da888f184b16050c3e1",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_sliders.cjs",
+      "source_name": "browser_indoor_sliders.cjs",
+      "source_sha256": "82fdea41c9643d8191d0ab2d12a1d1cc6e0f4213a09427c6350172ec35017935",
+      "packaged_sha256": "1eb7933c1b24fdff30d55e0a928defdd7716ada110bf5d4e77ef255d66dd82ab",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_suggestions.cjs",
+      "source_name": "browser_indoor_suggestions.cjs",
+      "source_sha256": "5f5a2af99254a2322a8de5dd1d2553064b845fd39fc6b8cfb79e5c41d24f7fc2",
+      "packaged_sha256": "6483a68738d8657ab9d9908490ecbd4dda5426d6e67b5f91e1b63a2a4570bc57",
+      "adapted": true
+    },
+    {
+      "path": "tests/browser_indoor_thermal.cjs",
+      "source_name": "browser_indoor_thermal.cjs",
+      "source_sha256": "76e58f5bb1e814b6cc75894df69aa70c4ac690b3416ad472eccdf07614acc54c",
+      "packaged_sha256": "3d8cd3cf080320c106a0a64380ca769cad6723219e829eec9d0b1314cb39bc80",
+      "adapted": true
+    }
+  ]
+}

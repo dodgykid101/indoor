@@ -1,0 +1,12 @@
+[
+  {
+    "path": "web/interiors/ihub-v10/office.glb.gz",
+    "sha256": "26ad1b7df71de7f101a8f49b6fea600398289f0f07e4b4606dddaab32ca25dd5",
+    "bytes": 2801428
+  },
+  {
+    "path": "web/interiors/ihub-v10/building.glb.gz",
+    "sha256": "37511b5bbee057da6651c5448a30ad8882b6403545a569c4c3054eef9fc1bf29",
+    "bytes": 684724
+  }
+]

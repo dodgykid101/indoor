@@ -1,0 +1,25 @@
+{
+  "predictions": [
+    {
+      "seconds": 0,
+      "breathing": 13.0,
+      "latent_sd": 0.0
+    },
+    {
+      "seconds": 300,
+      "breathing": 13.436343029141426,
+      "latent_sd": 0.7358966888444556
+    },
+    {
+      "seconds": 600,
+      "breathing": 13.579392857849598,
+      "latent_sd": 0.8184943797644294
+    },
+    {
+      "seconds": 900,
+      "breathing": 13.811312533915043,
+      "latent_sd": 0.918569803578169
+    }
+  ],
+  "model_sha256": "1cdbc16e611e2c5ff52d23b8b4615cb6b08547fd08faef2fba1ee0e2476793f6"
+}

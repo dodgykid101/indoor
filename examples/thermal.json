@@ -1,0 +1,121 @@
+{
+  "scans": [
+    {
+      "person": "a",
+      "history": [],
+      "partial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "time": 0,
+      "activity": "Resting",
+      "settings": {
+        "temperature": 0,
+        "humidity": 0,
+        "pm25": 1
+      }
+    },
+    {
+      "person": "b",
+      "history": [],
+      "partial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "time": 0,
+      "activity": "Resting",
+      "settings": {
+        "temperature": 0,
+        "humidity": 0,
+        "pm25": 1
+      }
+    },
+    {
+      "person": "c",
+      "history": [],
+      "partial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "time": 0,
+      "activity": "Resting",
+      "settings": {
+        "temperature": 0,
+        "humidity": 0,
+        "pm25": 1
+      }
+    },
+    {
+      "person": "d",
+      "history": [],
+      "partial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "time": 0,
+      "activity": "Resting",
+      "settings": {
+        "temperature": 0,
+        "humidity": 0,
+        "pm25": 1
+      }
+    },
+    {
+      "person": "e",
+      "history": [],
+      "partial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "time": 0,
+      "activity": "Resting",
+      "settings": {
+        "temperature": 0,
+        "humidity": 0,
+        "pm25": 1
+      }
+    },
+    {
+      "person": "f",
+      "history": [],
+      "partial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "time": 0,
+      "activity": "Resting",
+      "settings": {
+        "temperature": 0,
+        "humidity": 0,
+        "pm25": 1
+      }
+    }
+  ],
+  "pm25": 6,
+  "half_width": 2,
+  "supported_only": true
+}
