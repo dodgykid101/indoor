@@ -1,6 +1,10 @@
 {
   "format": "indoor-package-v1",
   "files": {
+    ".gitattributes": {
+      "bytes": 80,
+      "sha256": "a6c4983d20f20c89ffd769a70ec9ca9dd63065656def9c713cdab7e4ae6776b7"
+    },
     ".gitignore": {
       "bytes": 55,
       "sha256": "2c03ae532fcf3458665bf731045e0a6d53b01972ce16cf2c62e0c86ad3b3575c"
